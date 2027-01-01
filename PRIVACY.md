@@ -10,6 +10,8 @@ When you activate Radius Finder, it runs in the current tab and in embedded fram
 
 Clicking an inspected corner asks the browser to write the CSS radius value to your clipboard. This can replace the current clipboard contents. Radius Finder does not read your clipboard. Your browser and operating system control what happens to copied values after that.
 
+When an embedded MDN example blocks clipboard writes, Radius Finder passes the selected CSS value and example origin through its extension worker to the active MDN page in the same tab. The extension checks the origin and requests the clipboard write there. This exchange stays in the browser.
+
 ## Optional MDN examples
 
 On developer.mozilla.org, Radius Finder checks the embedded example's address to identify its hosting site. It passes that site's origin to the extension's background worker to check existing browser permissions. If you choose **Inspect MDN example**, it requests browser access to the specific HTTPS subdomain of mdnplay.dev that hosts the example. You can decline and continue inspecting the surrounding page.
